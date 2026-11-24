@@ -1,0 +1,190 @@
+{
+  "operations": [
+    {
+      "op": "create_table",
+      "table": "rooms",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "broadcaster_id",
+          "type": "string"
+        },
+        {
+          "name": "broadcaster_relay",
+          "type": "string"
+        },
+        {
+          "name": "relays_json",
+          "type": "string"
+        },
+        {
+          "name": "destinations_json",
+          "type": "string"
+        },
+        {
+          "name": "price_sat",
+          "type": "integer"
+        },
+        {
+          "name": "highlight_sat",
+          "type": "integer"
+        },
+        {
+          "name": "audience_limit",
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "op": "create_table",
+      "table": "sessions",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "room_id",
+          "type": "string"
+        },
+        {
+          "name": "token",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "role",
+          "type": "string"
+        },
+        {
+          "name": "admitted",
+          "type": "boolean"
+        },
+        {
+          "name": "revoked",
+          "type": "boolean"
+        },
+        {
+          "name": "muted",
+          "type": "boolean"
+        },
+        {
+          "name": "requested",
+          "type": "boolean"
+        },
+        {
+          "name": "revision",
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "type": "integer"
+        },
+        {
+          "name": "last_purchase",
+          "type": "integer"
+        },
+        {
+          "name": "last_request",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "op": "create_table",
+      "table": "purchases",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "room_id",
+          "type": "string"
+        },
+        {
+          "name": "session_id",
+          "type": "string"
+        },
+        {
+          "name": "action_id",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string"
+        },
+        {
+          "name": "recipient",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "type": "string"
+        },
+        {
+          "name": "payment_hash",
+          "type": "string"
+        },
+        {
+          "name": "payment_request",
+          "type": "string"
+        },
+        {
+          "name": "amount_sat",
+          "type": "integer"
+        },
+        {
+          "name": "created_at",
+          "type": "integer"
+        },
+        {
+          "name": "expires_at",
+          "type": "integer"
+        },
+        {
+          "name": "deleted",
+          "type": "boolean"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ]
+    }
+  ]
+}

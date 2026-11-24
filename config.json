@@ -1,0 +1,419 @@
+{
+  "id": "liverooms",
+  "name": "Live Rooms",
+  "tile": "/ext-assets/liverooms/assets/icon.png",
+  "short_description": "Host live rooms with Iroh video, speakers, chat and Lightning payments.",
+  "version": "0.1.0",
+  "min_lnbits_version": "1.7.1",
+  "extension_type": "wasm",
+  "wasm": {
+    "module": "wasm/liverooms.wasm",
+    "wit": "wasm/lnbits-extension.wit",
+    "world": "liverooms",
+    "exports": [
+      {
+        "name": "metadata",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "list-rooms",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "create-room",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "host-session",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "start-room",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "end-room",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "destinations",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "overview",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "get-room",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "join",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "session-status",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "authorize",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "request-speak",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "moderate",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "create-purchase",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "purchase-status",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "purchase-history",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "highlight",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "delete-highlight",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "record-payment",
+        "visibility": "event",
+        "sync": true
+      },
+      {
+        "name": "highlights",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "policy",
+        "visibility": "public",
+        "sync": true
+      }
+    ]
+  },
+  "events": {
+    "onInvoicePaid": "record-payment"
+  },
+  "ui_routes": [
+    {
+      "path": "/liverooms",
+      "entrypoint": "ui/index.html",
+      "auth": "user"
+    },
+    {
+      "path": "/liverooms/room/{room_id}",
+      "entrypoint": "ui/index.html",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      }
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/metadata",
+      "export": "metadata",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/rooms",
+      "export": "list-rooms",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/rooms",
+      "export": "create-room",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/host/session",
+      "export": "host-session",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/host/start",
+      "export": "start-room",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/host/end",
+      "export": "end-room",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/host/destinations",
+      "export": "destinations",
+      "auth": "user"
+    },
+    {
+      "method": "POST",
+      "path": "/host/overview",
+      "export": "overview",
+      "auth": "user"
+    },
+    {
+      "method": "GET",
+      "path": "/room/{room_id}",
+      "export": "get-room",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/join",
+      "export": "join",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/session",
+      "export": "session-status",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/authorize",
+      "export": "authorize",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/request-speak",
+      "export": "request-speak",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/moderate",
+      "export": "moderate",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/purchase",
+      "export": "create-purchase",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/purchase/status",
+      "export": "purchase-status",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/purchases",
+      "export": "purchase-history",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/highlight",
+      "export": "highlight",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/highlight/delete",
+      "export": "delete-highlight",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/highlights",
+      "export": "highlights",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/room/{room_id}/policy",
+      "export": "policy",
+      "auth": "public",
+      "path_params": {
+        "room_id": "room_id"
+      },
+      "ownerContext": {
+        "table": "rooms",
+        "idParam": "room_id"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "ext.storage.read"
+    },
+    {
+      "id": "ext.storage.write"
+    },
+    {
+      "id": "wallet.list"
+    },
+    {
+      "id": "wallet.create_invoice_public",
+      "policies": [
+        {
+          "table": "purchases",
+          "wallet_field": "wallet"
+        }
+      ]
+    },
+    {
+      "id": "wallet.invoice_status"
+    },
+    {
+      "id": "ui.storage.local"
+    },
+    {
+      "id": "ui.network.https",
+      "policies": [
+        "https://use1-1.relay.n0.iroh.link",
+        "https://usw1-1.relay.n0.iroh.link",
+        "https://euc1-1.relay.n0.iroh.link",
+        "https://aps1-1.relay.n0.iroh.link"
+      ]
+    },
+    {
+      "id": "ui.network.websocket",
+      "policies": [
+        "wss://use1-1.relay.n0.iroh.link",
+        "wss://usw1-1.relay.n0.iroh.link",
+        "wss://euc1-1.relay.n0.iroh.link",
+        "wss://aps1-1.relay.n0.iroh.link"
+      ]
+    },
+    {
+      "id": "ui.media.camera"
+    },
+    {
+      "id": "ui.media.microphone"
+    },
+    {
+      "id": "ui.media.screen"
+    },
+    {
+      "id": "ui.media.playback"
+    }
+  ]
+}
