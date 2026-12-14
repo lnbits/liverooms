@@ -3,7 +3,8 @@ import {execFileSync} from 'node:child_process'
 const config = JSON.parse(await readFile('config.json', 'utf8'))
 await access('wasm/liverooms.wasm')
 await access('static/iroh/liverooms_transport_bg.wasm')
-const target = `dist/liverooms-${config.version}`
+const directory = `liverooms-${config.version}`
+const target = `dist/${directory}`
 await rm(target, {recursive: true, force: true})
 await mkdir(target, {recursive: true})
 for (const entry of [
@@ -23,8 +24,9 @@ for (const entry of [
   'ui/index.html'
 ])
   await cp(entry, `${target}/${entry}`, {recursive: true})
-execFileSync('zip', ['-qr', `../liverooms-${config.version}.zip`, '.'], {
-  cwd: target,
+await rm(`${target}.zip`, {force: true})
+execFileSync('zip', ['-qr', `${directory}.zip`, directory], {
+  cwd: 'dist',
   stdio: 'inherit'
 })
 console.log(`Created dist/liverooms-${config.version}.zip`)
