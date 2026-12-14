@@ -3,7 +3,7 @@
   "name": "Live Rooms",
   "tile": "/ext-assets/liverooms/assets/icon.png",
   "short_description": "Host live rooms with Iroh video, speakers, chat and Lightning payments.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "min_lnbits_version": "1.7.1",
   "extension_type": "wasm",
   "wasm": {
